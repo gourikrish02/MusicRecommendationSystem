@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - Music Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <h1 class="brand-logo">🎵 Music Recommender</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/account" class="nav-link active">Account</a></li>
+            <li><a href="/" class="nav-link logout">Logout</a></li>
+            <li><button id="themeToggle" class="theme-toggle" title="Toggle theme">☀️</button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="account-container">
+    <div class="account-header">
+        <div class="profile-avatar">
+            <span class="avatar-initial">{{ user.fullname[0].upper() }}</span>
+        </div>
+        <h1>✏️ Edit Profile</h1>
+    </div>
+
+    <div class="account-content">
+        <!-- Edit Profile Card -->
+        <div class="account-card">
+            <h2>📝 Update Your Information</h2>
+            
+            <form method="POST" action="/edit-profile" class="edit-form">
+                <div class="form-group">
+                    <label for="fullname">👤 Full Name</label>
+                    <input type="text" id="fullname" name="fullname" value="{{ user.fullname }}" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="username">💬 Username</label>
+                    <input type="text" id="username" name="username" value="{{ user.username }}" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">📧 Email Address</label>
+                    <input type="email" id="email" name="email" value="{{ user.email }}" required class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="favorite_genre">🎸 Favorite Genre</label>
+                    <select id="favorite_genre" name="favorite_genre" class="form-input">
+                        <option value="Pop" {% if user.favorite_genre == 'Pop' %}selected{% endif %}>Pop</option>
+                        <option value="Rock" {% if user.favorite_genre == 'Rock' %}selected{% endif %}>Rock</option>
+                        <option value="Hip-Hop" {% if user.favorite_genre == 'Hip-Hop' %}selected{% endif %}>Hip-Hop</option>
+                        <option value="Jazz" {% if user.favorite_genre == 'Jazz' %}selected{% endif %}>Jazz</option>
+                        <option value="Classical" {% if user.favorite_genre == 'Classical' %}selected{% endif %}>Classical</option>
+                        <option value="Electronic" {% if user.favorite_genre == 'Electronic' %}selected{% endif %}>Electronic</option>
+                        <option value="R&B" {% if user.favorite_genre == 'R&B' %}selected{% endif %}>R&B</option>
+                        <option value="Country" {% if user.favorite_genre == 'Country' %}selected{% endif %}>Country</option>
+                        <option value="Indie" {% if user.favorite_genre == 'Indie' %}selected{% endif %}>Indie</option>
+                        <option value="Other" {% if user.favorite_genre == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                    <a href="/account" class="btn btn-secondary" style="text-decoration: none;">❌ Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Info Card -->
+        <div class="account-card">
+            <h2>ℹ️ Account Information</h2>
+            <div class="profile-info">
+                <div class="info-row">
+                    <label>📅 Member Since</label>
+                    <p>{{ user.join_date }}</p>
+                </div>
+                <div class="info-row">
+                    <label>🔍 Total Searches</label>
+                    <p>{{ user.total_searches }}</p>
+                </div>
+            </div>
+            <p style="margin-top: 15px; color: var(--text-secondary); font-size: 13px;">
+                💡 Note: Member since date and total searches cannot be modified.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

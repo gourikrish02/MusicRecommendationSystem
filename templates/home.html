@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recommender - Discover Your Next Favorite Song</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Cinematic Background -->
+<div class="cinematic-bg"><div class="hero-overlay"></div></div>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <h1 class="brand-logo">🎵 Music Recommender</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link active">Home</a></li>
+            <li><a href="/account" class="nav-link">Account</a></li>
+            <li><a href="/" class="nav-link logout">Logout</a></li>
+            <li><button id="themeToggle" class="theme-toggle" title="Toggle theme">☀️</button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="main">
+    <div class="header-section">
+        <h1 class="main-title">Music & Magic.</h1>
+        <p class="subtitle">Enter a song you love, and we'll unveil your next obsession using our cinematic AI engine.</p>
+    </div>
+    
+    <div class="search-container">
+        <input type="text" id="songInput" placeholder="🎸 Search for a song..." class="search-input">
+        <button onclick="recommend()" class="search-btn">🚀 Discover</button>
+    </div>
+
+    <div id="results"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - Music Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <h1 class="brand-logo">🎵 Music Recommender</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="/home" class="nav-link">Home</a></li>
+            <li><a href="/account" class="nav-link active">Account</a></li>
+            <li><a href="/" class="nav-link logout">Logout</a></li>
+            <li><button id="themeToggle" class="theme-toggle" title="Toggle theme">☀️</button></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div class="account-container">
+    <div class="account-header">
+        <div class="profile-avatar">
+            <span class="avatar-initial">{{ user.fullname[0].upper() }}</span>
+        </div>
+        <h1>👤 My Account</h1>
+    </div>
+
+    <div class="account-content">
+        <!-- Profile Card -->
+        <div class="account-card">
+            <h2>📋 Profile Information</h2>
+            <div class="profile-info">
+                <div class="info-row">
+                    <label>Full Name</label>
+                    <p>{{ user.fullname }}</p>
+                </div>
+                <div class="info-row">
+                    <label>Username</label>
+                    <p>{{ user.username }}</p>
+                </div>
+                <div class="info-row">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+                <div class="info-row">
+                    <label>Member Since</label>
+                    <p>{{ user.join_date }}</p>
+                </div>
+                <div class="info-row">
+                    <label>Favorite Genre</label>
+                    <p>{{ user.favorite_genre }}</p>
+                </div>
+            </div>
+            <a href="/edit-profile" class="btn btn-primary" style="text-decoration: none;">✏️ Edit Profile</a>
+        </div>
+
+        <!-- Statistics Card -->
+        <div class="account-card">
+            <h2>📊 Your Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">{{ user.total_searches }}</div>
+                    <div class="stat-label">Total Searches</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Playlists</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">47</div>
+                    <div class="stat-label">Favorites</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Days Active</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preferences Card -->
+        <div class="account-card">
+            <h2>⚙️ Preferences</h2>
+            <div class="preference-item">
+                <input type="checkbox" id="darkMode" checked>
+                <label for="darkMode">Dark Mode (Personalized Theme)</label>
+            </div>
+            <div class="preference-item">
+                <input type="checkbox" id="notifications" checked>
+                <label for="notifications">Enable Notifications</label>
+            </div>
+            <div class="preference-item">
+                <input type="checkbox" id="privateProfile">
+                <label for="privateProfile">Private Profile</label>
+            </div>
+            <button class="btn btn-secondary" style="margin-top: 15px;">💾 Save Preferences</button>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="account-card danger">
+            <h2>🔧 Account Actions</h2>
+            <button class="btn btn-warning" onclick="changePassword()">🔐 Change Password</button>
+            <button class="btn btn-danger" onclick="deleteAccount()">🗑️ Delete Account</button>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+    function changePassword() {
+        alert('Change password feature coming soon!');
+    }
+
+    function deleteAccount() {
+        if (confirm('Are you sure? This action cannot be undone.')) {
+            alert('Account deletion feature coming soon!');
+        }
+    }
+</script>
+
+</body>
+</html>
